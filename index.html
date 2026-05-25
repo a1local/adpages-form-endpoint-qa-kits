@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AdPages Form Endpoint QA Kits</title>
+    <meta
+      name="description"
+      content="Free static Formspark, Formspree, and Basin form endpoint QA kits for agency launch checks."
+    />
+    <meta name="robots" content="index,follow" />
+    <style>
+      :root {
+        --ink: #17212f;
+        --muted: #5d6879;
+        --line: #dce3ec;
+        --panel: #ffffff;
+        --page: #f5f7fa;
+        --accent: #1f766e;
+        --blue: #24589f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--page);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      main {
+        width: min(1040px, calc(100vw - 40px));
+        margin: 42px auto 56px;
+      }
+
+      header {
+        margin-bottom: 26px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 800px;
+        margin: 0;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .lede {
+        max-width: 760px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .notice,
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .notice {
+        margin-bottom: 18px;
+        padding: 16px 18px;
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+
+      .card p {
+        margin: 0 0 14px;
+        color: var(--muted);
+      }
+
+      ul {
+        margin: 0 0 16px;
+        padding-left: 20px;
+      }
+
+      a {
+        color: var(--blue);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 10px;
+        border: 1px solid #b9cbe6;
+        border-radius: 6px;
+        background: #f4f8ff;
+      }
+
+      footer {
+        margin-top: 24px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        main {
+          width: min(100vw - 24px, 1040px);
+          margin-top: 24px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">AdPages resource kits</p>
+        <h1>Static form endpoint QA kits for agency launch checks.</h1>
+        <p class="lede">
+          Free Formspark, Formspree, and Basin checklists for reviewing form markup, hidden attribution fields,
+          redirect expectations, and safe owner-approved live-test handoffs before paid traffic starts.
+        </p>
+      </header>
+
+      <section class="notice" aria-label="Scope notice">
+        <strong>Resource scope</strong>
+        These kits are static QA resources. They do not submit forms, call provider APIs, connect OAuth accounts,
+        monitor inboxes, verify deliverability, or claim official provider partnership.
+      </section>
+
+      <section class="grid" aria-label="Available kits">
+        <article class="card">
+          <h2>Formspark QA Kit</h2>
+          <p>Review Formspark form action shape, POST method, required fields, honeypot guidance, and redirect fields.</p>
+          <ul>
+            <li>No-credential echo test plan</li>
+            <li>Owner-approved live test checklist</li>
+            <li>Static sample form and report</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/a1local/adpages-form-endpoint-qa-kits/tree/main/formspark">Open kit</a>
+            <a href="https://github.com/a1local/adpages-form-endpoint-qa-kits/tree/main/formspark/docs/setup-checklist.md">Checklist</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Formspree QA Kit</h2>
+          <p>Check Formspree endpoint markup, Reply-To field expectations, hidden fields, honeypot setup, and thank-you notes.</p>
+          <ul>
+            <li>No-submit static review</li>
+            <li>Dashboard-verification handoff</li>
+            <li>Browser-console review snippet</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/a1local/adpages-form-endpoint-qa-kits/tree/main/formspree">Open kit</a>
+            <a href="https://github.com/a1local/adpages-form-endpoint-qa-kits/tree/main/formspree/docs/setup-checklist.md">Checklist</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Basin QA Kit</h2>
+          <p>Review Basin endpoint shape, required fields, spam notes, redirect expectations, and Zapier/webhook handoff notes.</p>
+          <ul>
+            <li>Local endpoint-shape checker</li>
+            <li>Attribution hidden-field helper</li>
+            <li>Webhook/Zapier verification notes</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/a1local/adpages-form-endpoint-qa-kits/tree/main/basin">Open kit</a>
+            <a href="https://github.com/a1local/adpages-form-endpoint-qa-kits/tree/main/basin/docs/setup-checklist.md">Checklist</a>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        Built by <a href="https://a1local.com.au/extensions/">AdPages from A1 Local</a>. Use fake lead details in public
+        examples and only run live endpoint tests with owner approval.
+      </footer>
+    </main>
+  </body>
+</html>
