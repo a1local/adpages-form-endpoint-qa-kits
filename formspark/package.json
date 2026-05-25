@@ -1,0 +1,28 @@
+{
+  "name": "@adpages/formspark-form-endpoint-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-light Formspark form endpoint checker resource kit for agencies and marketers.",
+  "license": "MIT",
+  "homepage": "https://a1local.com.au/extensions/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/a1local/adpages-form-endpoint-qa-kits.git",
+    "directory": "formspark"
+  },
+  "bugs": {
+    "url": "https://a1local.com.au/extensions/support/"
+  },
+  "scripts": {
+    "check": "node --check src/form-endpoint-checker.mjs && node --check snippets/browserless-test-plan.mjs && node --check scripts/check.mjs && node --check scripts/smoke.mjs && node scripts/check.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "formspark",
+    "form-endpoint",
+    "lead-forms",
+    "agency-qa",
+    "marketing-qa"
+  ]
+}

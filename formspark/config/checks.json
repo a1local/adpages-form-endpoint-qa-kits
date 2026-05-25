@@ -1,0 +1,103 @@
+{
+  "kit": "adpages-formspark-form-endpoint-checker",
+  "kitVersion": "0.1.0",
+  "platform": "formspark",
+  "manualSetupOnly": true,
+  "requiresFormsparkAccountForLocalChecks": false,
+  "requiresApiKey": false,
+  "requiresOAuth": false,
+  "performsNetworkRequests": false,
+  "writesDataAutomatically": false,
+  "officialDocs": {
+    "setup": "https://documentation.formspark.io/setup/",
+    "spamProtection": "https://documentation.formspark.io/setup/spam-protection.html",
+    "redirection": "https://documentation.formspark.io/customization/redirection.html",
+    "validation": "https://documentation.formspark.io/html-form/form-validation.html",
+    "ajax": "https://documentation.formspark.io/examples/ajax.html"
+  },
+  "endpointRules": {
+    "requiredProtocol": "https:",
+    "requiredHost": "submit-form.com",
+    "allowedTestPath": "/echo",
+    "formIdPattern": "^[A-Za-z0-9_-]+$",
+    "allowQueryString": false,
+    "allowHash": false
+  },
+  "requiredFieldNames": [
+    {
+      "name": "email",
+      "expectedType": "email",
+      "requiredAttribute": true,
+      "purpose": "Lead identity and Formspark direct-reply routing."
+    },
+    {
+      "name": "message",
+      "expectedElement": "textarea",
+      "requiredAttribute": true,
+      "purpose": "Gives the agency a real test payload and confirms textarea names survive submission."
+    }
+  ],
+  "recommendedFieldNames": [
+    "name",
+    "phone",
+    "company",
+    "service",
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "landing_page_url",
+    "referrer_url"
+  ],
+  "recommendedReservedFields": {
+    "redirect": "_redirect",
+    "disableAppend": "_append",
+    "errorRedirect": "_error",
+    "honeypotOptions": [
+      "_honeypot",
+      "_gotcha"
+    ],
+    "replyToOptions": [
+      "email",
+      "mail",
+      "_replyto",
+      "_email.replyto"
+    ]
+  },
+  "checks": [
+    {
+      "id": "endpoint-url-shape",
+      "severity": "error",
+      "description": "Form action should be an HTTPS Formspark endpoint using submit-form.com with one form id path segment or /echo."
+    },
+    {
+      "id": "explicit-post-method",
+      "severity": "error",
+      "description": "Form method should be explicitly set to POST before production use."
+    },
+    {
+      "id": "named-controls",
+      "severity": "error",
+      "description": "Input, select, and textarea controls that should send data need name attributes."
+    },
+    {
+      "id": "required-lead-fields",
+      "severity": "error",
+      "description": "The sample lead form should include required email and message fields."
+    },
+    {
+      "id": "honeypot-guidance",
+      "severity": "warning",
+      "description": "A honeypot field helps catch basic spam but should not be the only production spam control."
+    },
+    {
+      "id": "redirect-expectations",
+      "severity": "warning",
+      "description": "A custom thank-you redirect should be explicit, and _append=false should be used when query string submission data is not wanted."
+    },
+    {
+      "id": "browserless-test-plan",
+      "severity": "info",
+      "description": "A no-credential echo test plan should be available before any live client endpoint is tested."
+    }
+  ]
+}

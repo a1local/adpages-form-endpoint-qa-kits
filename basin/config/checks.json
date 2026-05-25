@@ -1,0 +1,41 @@
+{
+  "kit": "adpages-basin-form-endpoint-checker",
+  "kitVersion": "0.1.0",
+  "platform": "basin",
+  "manualReviewOnly": true,
+  "doesLiveSubmit": false,
+  "requiresBasinAccount": true,
+  "requiresApiKey": false,
+  "requiresWebhookSecret": false,
+  "writesDataAutomatically": false,
+  "endpoint": {
+    "requireHttps": true,
+    "allowedHosts": ["usebasin.com"],
+    "pathPattern": "^/f/[A-Za-z0-9_-]+$",
+    "example": "https://usebasin.com/f/1a2b3c4d5e6f",
+    "disallowQueryString": true
+  },
+  "form": {
+    "requiredMethod": "POST",
+    "recommendedAcceptCharset": "UTF-8",
+    "fileUploadEnctype": "multipart/form-data"
+  },
+  "requiredFieldNames": ["name", "email", "message"],
+  "recommendedFieldNames": ["phone", "service", "landing_page_url", "referrer_url", "utm_source", "utm_medium", "utm_campaign", "gclid", "msclkid", "fbclid", "workflow_handoff"],
+  "recommendedRequiredFields": ["email", "message"],
+  "spamProtection": {
+    "acceptedFormAttributes": ["data-basin-spam-protection"],
+    "acceptedControlNames": ["_gotcha", "honeypot", "g-recaptcha-response", "h-captcha-response", "cf-turnstile-response"],
+    "acceptedProtectionValues": ["recaptcha", "recaptcha-v3", "hcaptcha", "turnstile"],
+    "guidance": "Use Basin dashboard spam settings plus BasinJS/CAPTCHA or a hidden honeypot field. Do not rely on a single client-side trick for high-volume forms."
+  },
+  "thankYou": {
+    "localExpectationAttributes": ["data-thank-you-url", "data-success-target", "data-basin-success-action"],
+    "guidance": "Basin custom redirect settings live in the Basin dashboard and may depend on plan. This checker only confirms that the implementation records the expected thank-you behavior for QA."
+  },
+  "handoff": {
+    "expectedAttributes": ["data-zapier-handoff", "data-webhook-owner", "data-crm-handoff"],
+    "expectedFieldNames": ["workflow_handoff", "lead_source", "crm_destination"],
+    "guidance": "Document whether the next step is Basin email notification, Zapier, direct webhook, Google Sheets, CRM import, or manual inbox triage."
+  }
+}

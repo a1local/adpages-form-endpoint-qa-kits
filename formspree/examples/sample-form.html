@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample Formspree Form Endpoint QA Fixture</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f7f5f0;
+        color: #1f2933;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 16px;
+      }
+
+      main {
+        width: min(100%, 720px);
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #a1542f;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        line-height: 1;
+      }
+
+      .intro {
+        margin: 0 0 24px;
+        max-width: 60ch;
+        color: #5d6673;
+        line-height: 1.6;
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+        padding: 24px;
+        border: 1px solid #ded6ca;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 16px 40px rgb(31 41 51 / 0.08);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: #394554;
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #cfc7bd;
+        border-radius: 6px;
+        padding: 12px 13px;
+        color: #1f2933;
+        font: inherit;
+        background: #ffffff;
+      }
+
+      textarea {
+        min-height: 128px;
+        resize: vertical;
+      }
+
+      button {
+        justify-self: start;
+        border: 0;
+        border-radius: 6px;
+        padding: 12px 18px;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 800;
+        background: #b85f32;
+        cursor: pointer;
+      }
+
+      .credit {
+        margin: 18px 0 0;
+        color: #5d6673;
+        font-size: 0.9rem;
+      }
+
+      .credit a {
+        color: #a1542f;
+        font-weight: 800;
+      }
+
+      .formspree-honeypot {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          place-items: start center;
+        }
+
+        form {
+          padding: 18px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Static fixture</p>
+      <h1>Request a Local SEO Audit</h1>
+      <p class="intro">This sample is structured for local markup review. Replace the example Formspree id only after the dashboard owner approves one controlled submission.</p>
+      <form
+        id="local-seo-audit-form"
+        name="local-seo-audit-form"
+        action="https://formspree.io/f/xwkgyqpr"
+        method="POST"
+        data-expected-thank-you="https://www.exampleplumbing.com/thank-you/"
+        data-dashboard-redirect-reviewed="true"
+        data-restrict-domain-reviewed="true"
+      >
+        <div class="grid">
+          <label for="name">Name
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </label>
+
+          <label for="email">Email
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </label>
+        </div>
+
+        <label for="phone">Phone
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </label>
+
+        <label for="message">What should we check?
+          <textarea id="message" name="message" required></textarea>
+        </label>
+
+        <input type="hidden" name="subject" value="New local SEO audit request from {{ name }}">
+        <input type="hidden" name="utm_source" value="google">
+        <input type="hidden" name="utm_medium" value="cpc">
+        <input type="hidden" name="utm_campaign" value="local-seo-audit">
+        <input type="hidden" name="landing_page_url" value="https://www.exampleplumbing.com/local-seo-audit/?utm_source=google&utm_medium=cpc&utm_campaign=local-seo-audit">
+        <input type="hidden" name="referrer_url" value="https://www.google.com/">
+        <input class="formspree-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit">Send Request</button>
+      </form>
+
+      <p class="credit">
+        Formspree QA fixture built by <a href="https://a1local.com.au/extensions/" target="_blank" rel="noopener">AdPages from A1 Local</a>.
+      </p>
+    </main>
+  </body>
+</html>

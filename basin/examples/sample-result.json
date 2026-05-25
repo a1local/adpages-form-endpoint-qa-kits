@@ -1,0 +1,254 @@
+{
+  "kit": "adpages-basin-form-endpoint-checker",
+  "version": "0.1.0",
+  "platform": "basin",
+  "manualReviewOnly": true,
+  "doesLiveSubmit": false,
+  "source": {
+    "formIndex": 0,
+    "formsFound": 1
+  },
+  "form": {
+    "id": "quote-form",
+    "action": "https://usebasin.com/f/1a2b3c4d5e6f",
+    "method": "POST",
+    "enctype": "",
+    "acceptCharset": "UTF-8",
+    "dataBasinForm": true,
+    "fieldNames": [
+      "name",
+      "email",
+      "phone",
+      "service",
+      "message",
+      "landing_page_url",
+      "referrer_url",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "gclid",
+      "msclkid",
+      "fbclid",
+      "workflow_handoff",
+      "_gotcha"
+    ],
+    "controls": [
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "name",
+        "required": true,
+        "hidden": false
+      },
+      {
+        "tag": "input",
+        "type": "email",
+        "name": "email",
+        "required": true,
+        "hidden": false
+      },
+      {
+        "tag": "input",
+        "type": "tel",
+        "name": "phone",
+        "required": false,
+        "hidden": false
+      },
+      {
+        "tag": "select",
+        "type": "select",
+        "name": "service",
+        "required": true,
+        "hidden": false
+      },
+      {
+        "tag": "textarea",
+        "type": "textarea",
+        "name": "message",
+        "required": true,
+        "hidden": false
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "landing_page_url",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "referrer_url",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "utm_source",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "utm_medium",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "utm_campaign",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "gclid",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "msclkid",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "fbclid",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "hidden",
+        "name": "workflow_handoff",
+        "required": false,
+        "hidden": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "_gotcha",
+        "required": false,
+        "hidden": false
+      }
+    ]
+  },
+  "endpoint": {
+    "url": "https://usebasin.com/f/1a2b3c4d5e6f",
+    "isValid": true,
+    "host": "usebasin.com",
+    "path": "/f/1a2b3c4d5e6f",
+    "endpointId": "1a2b3c4d5e6f",
+    "issues": []
+  },
+  "checks": [
+    {
+      "id": "basin_endpoint_url",
+      "status": "pass",
+      "message": "Form action uses a Basin endpoint URL.",
+      "evidence": "usebasin.com/f/1a2b3c4d5e6f"
+    },
+    {
+      "id": "form_method",
+      "status": "pass",
+      "message": "Form method is POST.",
+      "evidence": "method=POST"
+    },
+    {
+      "id": "required_field_names",
+      "status": "pass",
+      "message": "Required field names are present.",
+      "evidence": "name, email, message"
+    },
+    {
+      "id": "required_flags",
+      "status": "pass",
+      "message": "Core conversion fields are marked required.",
+      "evidence": "email, message"
+    },
+    {
+      "id": "all_controls_named",
+      "status": "pass",
+      "message": "All data controls have name attributes.",
+      "evidence": "All controls are named."
+    },
+    {
+      "id": "duplicate_field_names",
+      "status": "pass",
+      "message": "No duplicate field names found.",
+      "evidence": "No duplicates."
+    },
+    {
+      "id": "spam_protection",
+      "status": "pass",
+      "message": "Spam protection signal is present.",
+      "evidence": "data-basin-spam-protection=turnstile"
+    },
+    {
+      "id": "thank_you_expectation",
+      "status": "pass",
+      "message": "Thank-you or success behavior is documented in the form markup.",
+      "evidence": "data-thank-you-url=https://exampleplumbing.com.au/thank-you; data-basin-success-action=redirect"
+    },
+    {
+      "id": "handoff_notes",
+      "status": "pass",
+      "message": "Zapier/webhook/CRM handoff context is documented.",
+      "evidence": "data-zapier-handoff, data-webhook-owner, workflow_handoff"
+    },
+    {
+      "id": "file_upload_encoding",
+      "status": "pass",
+      "message": "No file inputs found.",
+      "evidence": "No file inputs."
+    },
+    {
+      "id": "accept_charset",
+      "status": "pass",
+      "message": "Form accept-charset is UTF-8.",
+      "evidence": "accept-charset=UTF-8"
+    },
+    {
+      "id": "tracking_and_handoff_fields",
+      "status": "pass",
+      "message": "Recommended tracking and handoff fields are present.",
+      "evidence": "phone, service, landing_page_url, referrer_url, utm_source, utm_medium, utm_campaign, gclid, msclkid, fbclid, workflow_handoff"
+    },
+    {
+      "id": "live_submission",
+      "status": "review",
+      "message": "Run one real Basin dashboard test before publishing this as an integration.",
+      "evidence": "This local checker never submits data or calls Basin."
+    }
+  ],
+  "score": {
+    "pass": 12,
+    "warn": 0,
+    "fail": 0,
+    "review": 1,
+    "total": 13,
+    "readyForLocalReview": true
+  },
+  "recommendations": [
+    "Use Basin dashboard spam settings plus BasinJS/CAPTCHA or a hidden honeypot field. Do not rely on a single client-side trick for high-volume forms.",
+    "Basin custom redirect settings live in the Basin dashboard and may depend on plan. This checker only confirms that the implementation records the expected thank-you behavior for QA.",
+    "Document whether the next step is Basin email notification, Zapier, direct webhook, Google Sheets, CRM import, or manual inbox triage."
+  ],
+  "handoffNotes": [
+    "data-zapier-handoff: Basin new submission to Zapier to CRM lead",
+    "data-webhook-owner: ops@exampleplumbing.com.au",
+    "field:workflow_handoff"
+  ],
+  "disclaimers": [
+    "Local static review only; no form submission was sent.",
+    "Basin account, endpoint ownership, dashboard redirect, spam settings, Zapier keys, and webhook behavior must be verified manually.",
+    "Do not publish this as an official Basin app or integration until real account testing and marketplace/legal review are complete."
+  ]
+}

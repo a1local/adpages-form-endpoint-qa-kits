@@ -1,0 +1,45 @@
+{
+  "kit": "adpages-formspree-form-endpoint-checker",
+  "kitVersion": "0.1.0",
+  "platform": "formspree",
+  "manualReviewOnly": true,
+  "requiresFormspreeApi": false,
+  "performsLiveSubmission": false,
+  "requiresOAuth": false,
+  "requiresSecrets": false,
+  "writesDataAutomatically": false,
+  "officialDocs": [
+    "https://formspree.io/html/",
+    "https://help.formspree.io/hc/en-us/articles/27638977431699-Building-an-HTML-Form",
+    "https://help.formspree.io/hc/en-us/articles/360012262774-Email-Reply-To-address",
+    "https://help.formspree.io/hc/en-us/articles/360013580813-Honeypot-spam-filtering",
+    "https://help.formspree.io/hc/en-us/articles/360012378333--Thank-You-redirect",
+    "https://help.formspree.io/hc/en-us/articles/360062302854-Special-Fields"
+  ],
+  "endpoint": {
+    "allowedHosts": ["formspree.io"],
+    "preferredActionPattern": "^/f/[A-Za-z0-9_-]+/?$",
+    "legacyEmailPathPattern": "^/[^/]+@[^/]+$",
+    "requiresHttps": true,
+    "requiredMethod": "post"
+  },
+  "fields": {
+    "replyToPreferred": "email",
+    "replyToLegacyFallback": "_replyto",
+    "requiredForLaunch": ["email", "message"],
+    "recommendedContactFields": ["name", "phone"],
+    "recommendedHiddenFields": ["subject", "utm_source", "utm_medium", "utm_campaign", "landing_page_url", "referrer_url"],
+    "honeypotName": "_gotcha"
+  },
+  "reviewAttributes": {
+    "thankYouUrl": "data-expected-thank-you",
+    "dashboardRedirectReviewed": "data-dashboard-redirect-reviewed",
+    "restrictDomainReviewed": "data-restrict-domain-reviewed"
+  },
+  "scoring": {
+    "failPenalty": 18,
+    "reviewPenalty": 5,
+    "passThreshold": 90,
+    "reviewThreshold": 75
+  }
+}

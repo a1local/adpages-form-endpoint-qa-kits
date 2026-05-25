@@ -1,0 +1,172 @@
+{
+  "kit": "adpages-formspree-form-endpoint-checker",
+  "version": "0.1.0",
+  "platform": "formspree",
+  "manualReviewOnly": true,
+  "disclaimer": "Static local review only. This kit does not submit forms, call Formspree APIs, verify dashboard settings, or confirm email delivery.",
+  "source": {
+    "path": "examples/sample-form.html",
+    "formsAnalyzed": 1
+  },
+  "summary": {
+    "status": "review",
+    "score": 85,
+    "passCount": 9,
+    "reviewCount": 3,
+    "failCount": 0
+  },
+  "forms": [
+    {
+      "index": 0,
+      "name": "local-seo-audit-form",
+      "action": "https://formspree.io/f/xwkgyqpr",
+      "method": "post",
+      "endpoint": {
+        "status": "pass",
+        "kind": "modern-formspree-endpoint",
+        "host": "formspree.io",
+        "path": "/f/xwkgyqpr",
+        "normalizedUrl": "https://formspree.io/f/xwkgyqpr",
+        "message": "Action matches the current Formspree /f/{form_id} endpoint shape."
+      },
+      "fields": {
+        "totalControls": 12,
+        "namedControls": 11,
+        "names": [
+          "name",
+          "email",
+          "phone",
+          "message",
+          "subject",
+          "utm_source",
+          "utm_medium",
+          "utm_campaign",
+          "landing_page_url",
+          "referrer_url",
+          "_gotcha"
+        ]
+      },
+      "summary": {
+        "status": "review",
+        "score": 85,
+        "passCount": 9,
+        "reviewCount": 3,
+        "failCount": 0
+      },
+      "checks": [
+        {
+          "id": "endpoint-url-shape",
+          "title": "Endpoint URL shape",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "https://formspree.io/f/xwkgyqpr",
+          "recommendation": "Keep the dashboard-provided Formspree endpoint in the form action."
+        },
+        {
+          "id": "method-post",
+          "title": "POST method",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "method=post",
+          "recommendation": "Form method is POST."
+        },
+        {
+          "id": "named-fields",
+          "title": "Field name attributes",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "11 named controls, 0 unnamed data controls",
+          "recommendation": "All data fields have names that Formspree can save."
+        },
+        {
+          "id": "required-field-names",
+          "title": "Required launch field names",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "email, message",
+          "recommendation": "Core Formspree field names are present."
+        },
+        {
+          "id": "reply-to-email",
+          "title": "Reply-To email guidance",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "name=email; type=email; required=true",
+          "recommendation": "The email field is ready to drive Formspree Reply-To behavior."
+        },
+        {
+          "id": "contact-context",
+          "title": "Contact context fields",
+          "status": "pass",
+          "severity": "medium",
+          "evidence": "Present: name, phone; missing: none",
+          "recommendation": "Name and phone context are available for lead qualification."
+        },
+        {
+          "id": "subject-guidance",
+          "title": "Notification subject guidance",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "subject field present",
+          "recommendation": "A subject field can keep lead notifications recognizable."
+        },
+        {
+          "id": "honeypot",
+          "title": "Anti-spam honeypot",
+          "status": "pass",
+          "severity": "low",
+          "evidence": "hidden=true; empty=true; required=false",
+          "recommendation": "Honeypot field is present, hidden, empty, and optional."
+        },
+        {
+          "id": "campaign-attribution-fields",
+          "title": "Campaign attribution fields",
+          "status": "pass",
+          "severity": "medium",
+          "evidence": "Present: subject, utm_source, utm_medium, utm_campaign, landing_page_url, referrer_url; missing: none",
+          "recommendation": "Attribution fields are ready for campaign QA."
+        },
+        {
+          "id": "thank-you-expectation",
+          "title": "Thank-you redirect expectation",
+          "status": "review",
+          "severity": "medium",
+          "evidence": "Expected: https://www.exampleplumbing.com/thank-you/; dashboard reviewed: true",
+          "recommendation": "Static markup documents the expected redirect, but the actual Formspree dashboard setting still needs real-account confirmation."
+        },
+        {
+          "id": "domain-restriction",
+          "title": "Domain restriction review",
+          "status": "review",
+          "severity": "medium",
+          "evidence": "restrict-domain-reviewed=true",
+          "recommendation": "Markup records that domain restriction was reviewed; confirm the setting in Formspree before launch."
+        },
+        {
+          "id": "live-submission-not-run",
+          "title": "Live submission scope",
+          "status": "review",
+          "severity": "medium",
+          "evidence": "No live POST was sent",
+          "recommendation": "Run a real Formspree test submission only with an approved test lead and account access."
+        }
+      ]
+    }
+  ],
+  "globalChecks": [
+    {
+      "id": "form-present",
+      "title": "Form present",
+      "status": "pass",
+      "severity": "low",
+      "evidence": "1 form(s) found",
+      "recommendation": "Review each Formspree form before launch."
+    }
+  ],
+  "recommendedNextSteps": [
+    "Confirm the Formspree dashboard redirect and domain restriction settings in a real account.",
+    "Submit one approved test lead and verify notification delivery, Reply-To behavior, and dashboard capture.",
+    "Keep this resource positioned as a static QA checklist until live Formspree testing evidence is added."
+  ],
+  "publishPosition": "Free Formspree setup checklist and local QA fixture. Do not describe it as an official Formspree app, API integration, or live endpoint tester until real-account testing is added."
+}

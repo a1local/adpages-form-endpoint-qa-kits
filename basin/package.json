@@ -1,0 +1,28 @@
+{
+  "name": "adpages-basin-form-endpoint-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only Basin form endpoint checker for agency form QA.",
+  "license": "MIT",
+  "homepage": "https://a1local.com.au/extensions/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/a1local/adpages-form-endpoint-qa-kits.git",
+    "directory": "basin"
+  },
+  "bugs": {
+    "url": "https://a1local.com.au/extensions/support/"
+  },
+  "scripts": {
+    "check": "node --check src/form-endpoint-checker.mjs && node --check snippets/basin-hidden-fields.js && node --check scripts/check.mjs && node --check scripts/smoke.mjs && node scripts/check.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "basin",
+    "form-endpoint",
+    "lead-forms",
+    "agency-qa",
+    "marketing-qa"
+  ]
+}

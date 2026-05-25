@@ -1,0 +1,105 @@
+{
+  "kit": "adpages-formspark-form-endpoint-checker",
+  "version": "0.1.0",
+  "platform": "formspark",
+  "source": "examples/sample-form.html",
+  "manualUseOnly": true,
+  "disclaimer": "Offline resource-kit result only. This checker does not submit to Formspark, create forms, read accounts, or verify delivery.",
+  "summary": {
+    "formsFound": 1,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "score": 100,
+    "readyForNoCredentialEchoTest": true,
+    "readyForLiveClientEndpoint": false
+  },
+  "forms": [
+    {
+      "formIndex": 0,
+      "action": "https://submit-form.com/echo",
+      "method": "post",
+      "endpoint": {
+        "input": "https://submit-form.com/echo",
+        "isValid": true,
+        "isEchoEndpoint": true,
+        "formId": "echo",
+        "problems": []
+      },
+      "dataFieldNames": [
+        "_append",
+        "_error",
+        "_honeypot",
+        "_redirect",
+        "company",
+        "email",
+        "landing_page_url",
+        "message",
+        "name",
+        "phone",
+        "referrer_url",
+        "service",
+        "utm_campaign",
+        "utm_medium",
+        "utm_source"
+      ],
+      "requiredFieldStatus": [
+        {
+          "name": "email",
+          "present": true,
+          "requiredAttribute": true,
+          "type": "email",
+          "element": "input"
+        },
+        {
+          "name": "message",
+          "present": true,
+          "requiredAttribute": true,
+          "type": "text",
+          "element": "textarea"
+        }
+      ],
+      "honeypot": {
+        "present": true,
+        "name": "_honeypot",
+        "hidden": true,
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      "redirect": {
+        "present": true,
+        "url": "https://example.com/thanks",
+        "appendDisabled": true,
+        "errorUrl": "https://example.com/form-error"
+      },
+      "submitControlPresent": true
+    }
+  ],
+  "issues": [],
+  "passedChecks": [
+    "endpoint-url-shape",
+    "explicit-post-method",
+    "form-present",
+    "honeypot-guidance",
+    "named-controls",
+    "redirect-expectations",
+    "required-lead-fields",
+    "submit-control"
+  ],
+  "browserlessTestPlan": {
+    "noCredentialEndpoint": "https://submit-form.com/echo",
+    "liveEndpointPlaceholder": "https://submit-form.com/YOUR_FORM_ID",
+    "notes": [
+      "The echo endpoint is suitable for a browserless payload-shape test and does not require Formspark credentials.",
+      "Do not run live client endpoint tests until the form owner approves the submission and inbox destination.",
+      "The local checker never executes these commands."
+    ],
+    "curl": "curl -i 'https://submit-form.com/echo' \\\n  -X POST \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  --data '{\"email\":\"qa@example.com\",\"name\":\"QA Tester\",\"message\":\"Formspark echo test\",\"_honeypot\":\"\",\"utm_source\":\"local-check\"}'",
+    "browserlessFormAction": "https://submit-form.com/echo"
+  },
+  "nextSteps": [
+    "Run the no-credential echo curl command to confirm payload shape before replacing /echo with a live form id.",
+    "Create or confirm the real Formspark form, replace /echo with the copied action URL, and send one owner-approved test submission.",
+    "Verify the notification email or dashboard entry, thank-you redirect, spam handling, and CRM handoff before client traffic goes live."
+  ]
+}
